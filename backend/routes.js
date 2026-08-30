@@ -108,7 +108,7 @@ router.post('/batches', async (req, res) => {
     // Generate QR URL pointing to consumer trace page
     const protocol = req.protocol;
     const host = req.get('host');
-    const qrTargetUrl = `${protocol}://${host}/api/trace/${batchId}`;
+    const qrTargetUrl = `https://farm-track-eight.vercel.app/trace/${batchId}`;
     const qrUrl = await QRCode.toDataURL(qrTargetUrl);
 
     // Create the batch in MongoDB
