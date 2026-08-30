@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://farm-track-nonf.onrender.com";
+const API_BASE_URL = "https://farm-track-nonf.onrender.com/api";
 
 export async function request(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
