@@ -108,7 +108,7 @@ router.post('/batches', async (req, res) => {
     // Generate QR URL pointing to consumer trace page
     const protocol = req.protocol;
     const host = req.get('host');
-    const qrTargetUrl = `${protocol}://${host}/trace/${batchId}`;
+    const qrTargetUrl = `${protocol}://${host}/api/trace/${batchId}`;
     const qrUrl = await QRCode.toDataURL(qrTargetUrl);
 
     // Create the batch in MongoDB
@@ -136,7 +136,7 @@ router.post('/batches', async (req, res) => {
       console.error("Blockchain anchoring failed:", bcError.message);
       // Fallback: Continue creation, record alert, set status to Unavailable
       batch.verificationStatus = 'Unavailable';
-      
+
       const bcAlert = new Alert({
         batchId,
         type: 'BLOCKCHAIN_ERROR',
@@ -280,7 +280,7 @@ router.post('/batches/:batchId/confirm-receipt', async (req, res) => {
       batch.currentStatus = 'WITH_BUYER';
       // Resolve "Awaiting Confirmation" from Creation
       await Alert.updateMany({ batchId, type: 'AWAITING_CONFIRMATION' }, { status: 'RESOLVED' });
-      
+
       // Trigger new Transporter notification
       const alert = new Alert({
         batchId,
